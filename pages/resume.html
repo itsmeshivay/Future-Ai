@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Analyzer - FutureScope AI</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .resume-container { padding: 4rem 0; min-height: 100vh; }
+        .upload-section { background: var(--glass); backdrop-filter: blur(20px); padding: 3rem; border-radius: 24px; border: 1px solid var(--border); text-align: center; margin-bottom: 3rem; }
+        .upload-area { border: 3px dashed var(--border); border-radius: 20px; padding: 3rem 2rem; cursor: pointer; transition: all 0.3s; margin-bottom: 2rem; }
+        .upload-area:hover { border-color: var(--primary); background: var(--glass-dark); }
+        .upload-area.dragover { border-color: var(--primary); background: var(--primary); color: white; }
+        #resumeFile { display: none; }
+        .resume-score { background: linear-gradient(135deg, #10b981, #059669); color: white; padding: 2rem; border-radius: 20px; text-align: center; margin-bottom: 2rem; }
+        .score-bar { background: rgba(255,255,255,0.2); height: 20px; border-radius: 10px; overflow: hidden; margin-top: 1rem; }
+        .score-fill { height: 100%; background: white; border-radius: 10px; transition: width 2s ease; }
+        .analysis-results { display: grid; gap: 1.5rem; }
+        .result-item { background: var(--glass); padding: 1.5rem; border-radius: 16px; border-left: 4px solid var(--accent); }
+        .result-item.warning { border-left-color: #f59e0b; }
+        .result-item.success { border-left-color: #10b981; }
+        #resumeResults { display: none; }
+        .btn-analyze { background: var(--primary); color: white; padding: 1rem 2rem; border: none; border-radius: 50px; font-weight: 600; cursor: pointer; transition: all 0.3s; }
+        .btn-analyze:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+        .btn-analyze:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-eye"></i>
+                <span>FutureScope AI</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../index.html" class="nav-link">Home</a></li>
+                <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+            </ul>
+            <button class="user-btn" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div class="resume-container">
+        <div class="container">
+            <div class="section-header">
+                <h1>AI Resume Analyzer</h1>
+                <p>Get instant feedback and optimization suggestions from our AI</p>
+            </div>
+
+            <div class="upload-section">
+                <div class="upload-area" id="uploadArea">
+                    <i class="fas fa-cloud-upload-alt" style="font-size: 3rem; color: var(--text-secondary); margin-bottom: 1rem;"></i>
+                    <h3>Drop your resume here</h3>
+                    <p>or click to browse .PDF, .DOC, .DOCX files</p>
+                    <input type="file" id="resumeFile" accept=".pdf,.doc,.docx">
+                    <button class="btn-analyze" id="analyzeResume" disabled>Analyze Resume</button>
+                </div>
+            </div>
+
+            <div id="resumeResults">
+                <!-- Results will be loaded here by JS -->
+            </div>
+        </div>
+    </div>
+
+    <script src="../script.js"></script>
+    <script>
+        initResumeAnalyzer();
+
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('resumeFile');
+        const analyzeBtn = document.getElementById('analyzeResume');
+
+        // Drag & drop functionality
+        uploadArea.addEventListener('click', () => fileInput.click());
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            fileInput.files = e.dataTransfer.files;
+            handleFileSelect();
+        });
+
+        fileInput.addEventListener('change', handleFileSelect);
+
+        function handleFileSelect() {
+            if (fileInput.files.length > 0) {
+                analyzeBtn.disabled = false;
+                analyzeBtn.textContent = `Analyze ${fileInput.files[0].name}`;
+            }
+        }
+    </script>
+</body>
+</html>

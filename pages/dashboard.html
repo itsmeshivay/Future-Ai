@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - FutureScope AI</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-eye"></i>
+                <span>FutureScope AI</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../index.html" class="nav-link">Home</a></li>
+                <li><a href="compare.html" class="nav-link">Compare</a></li>
+                <li><a href="roadmap.html" class="nav-link">Roadmaps</a></li>
+                <li><a href="resume.html" class="nav-link">Resume</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="user-menu">
+                <button class="user-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Header -->
+    <section class="dashboard-header">
+        <div class="container">
+            <div class="welcome-section">
+                <h1 id="welcomeUser">Welcome Back!</h1>
+                <p>Your AI-powered career insights dashboard</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Dashboard -->
+    <div class="dashboard-container">
+        <!-- Career Prediction Cards -->
+        <section class="cards-section">
+            <div class="container">
+                <h2>Career Predictions</h2>
+                <div class="cards-grid">
+                    <div class="prediction-card">
+                        <div class="card-header">
+                            <i class="fas fa-trophy"></i>
+                            <h3>Top Career Match</h3>
+                        </div>
+                        <div class="match-score">94%</div>
+                        <p>AI Engineering</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 94%"></div>
+                        </div>
+                    </div>
+                    <div class="prediction-card">
+                        <div class="card-header">
+                            <i class="fas fa-chart-line"></i>
+                            <h3>Salary Growth</h3>
+                        </div>
+                        <div class="salary-growth">$168K <span>+28%</span></div>
+                        <p>Projected in 3 years</p>
+                    </div>
+                    <div class="prediction-card">
+                        <div class="card-header">
+                            <i class="fas fa-fire"></i>
+                            <h3>Market Demand</h3>
+                        </div>
+                        <div class="demand-score">97%</div>
+                        <p>High demand careers</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts Section -->
+        <section class="charts-section">
+            <div class="container">
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h3>Salary Projection</h3>
+                        <canvas id="salaryChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Job Demand</h3>
+                        <canvas id="demandChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Progress -->
+        <section class="skills-section">
+            <div class="container">
+                <h2>Skill Progress</h2>
+                <div class="skills-grid">
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span>Python</span>
+                            <span>92%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-fill" style="width: 92%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span>React</span>
+                            <span>78%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-fill" style="width: 78%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span>AWS</span>
+                            <span>65%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-fill" style="width: 65%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span>SQL</span>
+                            <span>88%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-fill" style="width: 88%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="actions-section">
+            <div class="container">
+                <h2>Quick Actions</h2>
+                <div class="actions-grid">
+                    <a href="compare.html" class="action-card">
+                        <i class="fas fa-balance-scale"></i>
+                        <h3>Compare Careers</h3>
+                        <p>Analyze multiple career paths</p>
+                    </a>
+                    <a href="roadmap.html" class="action-card">
+                        <i class="fas fa-map"></i>
+                        <h3>View Roadmaps</h3>
+                        <p>Your personalized learning path</p>
+                    </a>
+                    <a href="resume.html" class="action-card">
+                        <i class="fas fa-file-alt"></i>
+                        <h3>Analyze Resume</h3>
+                        <p>Get AI-powered feedback</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../script.js"></script>
+    <script>
+        // Load user data
+        const user = JSON.parse(localStorage.getItem('currentUser'));
+        if (user) {
+            document.getElementById('welcomeUser').textContent = `Welcome back, ${user.name}!`;
+        }
+
+        // Initialize dashboard charts
+        initDashboardCharts();
+    </script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roadmaps - FutureScope AI</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .roadmap-container { padding: 4rem 0; }
+        .roadmap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 2rem; }
+        .roadmap-card { background: var(--glass); backdrop-filter: blur(20px); border-radius: 24px; border: 1px solid var(--border); overflow: hidden; }
+        .roadmap-header { background: var(--primary); padding: 2rem; text-align: center; color: white; }
+        .roadmap-phases { padding: 2rem; }
+        .roadmap-phase { display: flex; gap: 1.5rem; margin-bottom: 2rem; padding: 1.5rem; background: var(--glass-dark); border-radius: 16px; position: relative; }
+        .roadmap-phase:last-child { margin-bottom: 0; }
+        .phase-number { width: 50px; height: 50px; background: var(--accent); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.25rem; flex-shrink: 0; }
+        .phase-content h4 { margin-bottom: 0.5rem; color: var(--text-primary); }
+        .phase-content p { color: var(--text-secondary); margin-bottom: 1rem; font-weight: 500; }
+        .phase-skills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .phase-skills span { background: var(--primary); color: white; padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.85rem; }
+        .roadmap-selector { display: flex; gap: 1rem; margin-bottom: 2rem; overflow-x: auto; }
+        .roadmap-option { padding: 1rem 1.5rem; background: var(--glass); border-radius: 50px; cursor: pointer; white-space: nowrap; transition: all 0.3s; border: 2px solid transparent; }
+        .roadmap-option.active { background: var(--primary); color: white; border-color: var(--primary); }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-eye"></i>
+                <span>FutureScope AI</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../index.html" class="nav-link">Home</a></li>
+                <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+                <li><a href="compare.html" class="nav-link">Compare</a></li>
+            </ul>
+            <button class="user-btn" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div class="roadmap-container">
+        <div class="container">
+            <div class="section-header">
+                <h1>Learning Roadmaps</h1>
+                <p>Your step-by-step path from beginner to job-ready</p>
+            </div>
+
+            <div class="roadmap-selector">
+                <div class="roadmap-option active" data-roadmap="frontend">Frontend Developer</div>
+                <div class="roadmap-option" data-roadmap="cybersecurity">Cyber Security</div>
+                <div class="roadmap-option" data-roadmap="ai">AI/ML Engineer</div>
+                <div class="roadmap-option" data-roadmap="data">Data Scientist</div>
+            </div>
+
+            <div id="roadmapContainer" class="roadmap-grid">
+                <!-- Dynamic content loaded by JS -->
+            </div>
+        </div>
+    </div>
+
+    <script src="../script.js"></script>
+    <script>
+        generateRoadmaps();
+
+        // Roadmap selector
+        document.querySelectorAll('.roadmap-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.roadmap-option').forEach(opt => opt.classList.remove('active'));
+                this.classList.add('active');
+                
+                const roadmapType = this.dataset.roadmap;
+                generateSingleRoadmap(roadmapType);
+            });
+        });
+
+        function generateSingleRoadmap(type) {
+            const roadmaps = {
+                frontend: [
+                    { phase: "Beginner", skills: ["HTML", "CSS", "JavaScript"], duration: "2-3 months" },
+                    { phase: "Intermediate", skills: ["React", "Git", "Responsive Design"], duration: "3-4 months" },
+                    { phase: "Advanced", skills: ["Next.js", "TypeScript", "Testing"], duration: "4-6 months" },
+                    { phase: "Job Ready", skills: ["Portfolio", "Interviews", "Freelance"], duration: "1 month" }
+                ],
+                cybersecurity: [
+                    { phase: "Beginner", skills: ["Networking", "Linux"], duration: "2 months" },
+                    { phase: "Intermediate", skills: ["Ethical Hacking", "Firewalls"], duration: "4 months" },
+                    { phase: "Advanced", skills: ["SIEM", "Penetration Testing"], duration: "6 months" },
+                    { phase: "Job Ready", skills: ["Certifications", "CTF"], duration: "2 months" }
+                ],
+                ai: [
+                    { phase: "Beginner", skills: ["Python", "Math"], duration: "3 months" },
+                    { phase: "Intermediate", skills: ["ML Basics", "Scikit-learn"], duration: "4 months" },
+                    { phase: "Advanced", skills: ["Deep Learning", "TensorFlow"], duration: "6 months" },
+                    { phase: "Job Ready", skills: ["Projects", "Deployments"], duration: "2 months" }
+                ],
+                data: [
+                    { phase: "Beginner", skills: ["Python", "SQL"], duration: "2 months" },
+                    { phase: "Intermediate", skills: ["Pandas", "Statistics"], duration: "3 months" },
+                    { phase: "Advanced", skills: ["ML", "Visualization"], duration: "5 months" },
+                    { phase: "Job Ready", skills: ["Projects", "Portfolio"], duration: "2 months" }
+                ]
+            };
+
+            const container = document.getElementById('roadmapContainer');
+            const roadmap = roadmaps[type];
+            const title = type.replace(/\b\w/g, l => l.toUpperCase()).replace(/Ai/, 'AI');
+
+            container.innerHTML = `
+                <div class="roadmap-card full-width">
+                    <div class="roadmap-header">
+                        <h2>${title} Roadmap</h2>
+                        <p>Total Duration: ${roadmap.reduce((sum, p) => sum + parseInt(p.duration), 0)} months</p>
+                    </div>
+                    <div class="roadmap-phases">
+                        ${roadmap.map((phase, idx) => `
+                            <div class="roadmap-phase phase-${idx + 1}">
+                                <div class="phase-number">${idx + 1}</div>
+                                <div class="phase-content">
+                                    <h4>${phase.phase}</h4>
+                                    <p>${phase.duration}</p>
+                                    <div class="phase-skills">
+                                        ${phase.skills.map(skill => `<span>${skill}</span>`).join('')}
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
